@@ -1,0 +1,62 @@
+import {useState} from "react"
+import Home from "./Home"
+function Addnewdoctor(){
+    let [name,setName]=useState('')
+    let [age,setAge]=useState('')
+    let [gender,setGender]=useState('')
+    let [specialization,setSpecialization]=useState('')
+    let [salary,setSalary]=useState('')
+    let [newdoctor,setNewdoctor]=useState(null)
+
+
+    function handleform(e){
+        e.preventDefault()
+        let formdetails={id:Date.now(),name,age,gender,specialization,salary}
+        setNewdoctor(formdetails)
+        setName('')
+        setGender('')
+        setSpecialization('')
+        setAge('')
+        setSalary('')
+    }
+
+
+
+
+
+
+
+
+  return (
+    <div>
+
+
+
+        <h1>Addnewdoctor</h1>
+        <form action="" className="formcontainer" onSubmit={handleform}>
+            <input value={name} onChange={(e)=>setName(e.target.value)} type="text" placeholder='Enter doctor name'/>
+            <input value={age} onChange={(e)=>setAge(e.target.value)} type="text" placeholder='Enter Age'/>
+            <select name="" id="" value={gender} onChange={(e)=>setGender(e.target.value)}>
+
+            
+            
+                <option value="">Select gender</option>
+                <option value="female">female</option>
+                <option value="male">male</option>
+                <option value="other">other</option>
+            </select>
+            <input type="text" value={specialization} onChange={(e)=>setSpecialization(e.target.value)} placeholder="enter specialization"/>
+            <input type="text" value={salary} onChange={(e)=>setSalary(e.target.value)} placeholder="enter salary"/>
+            <button type='submit'>Add Doctor</button>
+        </form>
+        <Home newdoctor={newdoctor}/>
+    </div>
+
+
+
+    
+  )
+}
+
+
+export default Addnewdoctor
